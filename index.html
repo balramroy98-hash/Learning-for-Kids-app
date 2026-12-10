@@ -1022,4 +1022,44 @@
   });
 </script>
 </body>
+  <!-- Left-Side Site Switcher Panel -->
+<style>
+  #site-switcher-panel {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1e293b;
+    padding: 10px 8px;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 99999;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #site-switcher-panel a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #334155;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  #site-switcher-panel a.active {
+    background: #2563eb;
+  }
+  #site-switcher-panel a:hover {
+    background: #3b82f6;
+  }
+</style>
+
+<div id="site-switcher-panel">
+  <a href="index.html" class="active">🏠 Home</a>
+  <a href="games.html">🎮 Games</a>
+</div>
 </html>

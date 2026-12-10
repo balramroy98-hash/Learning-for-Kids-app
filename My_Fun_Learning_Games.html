@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>My Fun Learning Games (Age 3+)</title>
+<style>
+  :root {
+    --bg: #FFF9EB;
+    --card: #FFFFFF;
+    --primary: #FF7043;
+    --secondary: #42A5F5;
+    --accent: #FFCA28;
+    --green: #66BB6A;
+    --purple: #AB47BC;
+    --text: #37474F;
+    --shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    user-select: none;
+  }
+  header {
+    background: linear-gradient(135deg, #FF8A65, #FFB74D);
+    color: white;
+    padding: 16px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { margin: 0; font-size: 1.6rem; letter-spacing: 0.5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.15); }
+  header p { margin: 4px 0 0; font-size: 0.95rem; opacity: 0.95; }
+  
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: #FFF3E0;
+    border-bottom: 2px solid #FFE0B2;
+  }
+  .btn {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1E88E5;
+    transition: transform 0.1s;
+    font-family: inherit;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1E88E5; }
+  .btn-home { background: var(--primary); box-shadow: 0 4px 0 #D84315; }
+  .btn-home:active { box-shadow: 0 1px 0 #D84315; }
+  .btn-green { background: var(--green); box-shadow: 0 4px 0 #388E3C; }
+  .btn-green:active { box-shadow: 0 1px 0 #388E3C; }
+
+  main {
+    flex: 1;
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* Home Menu Grid */
+  .welcome-box {
+    background: white;
+    border-radius: 24px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border: 3px dashed #FFCA28;
+  }
+  .name-input {
+    border: 2px solid #90CAF9;
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    text-align: center;
+    color: var(--text);
+    width: 220px;
+    margin-top: 6px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 14px;
+  }
+  .game-card {
+    background: white;
+    border-radius: 22px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s;
+    border-bottom: 6px solid #E0E0E0;
+    position: relative;
+  }
+  .game-card:active { transform: scale(0.96); }
+  .game-card .icon { font-size: 2.8rem; display: block; margin-bottom: 8px; }
+  .game-card .title { font-weight: bold; font-size: 1rem; line-height: 1.25; }
+  .game-card .badge {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 1.2rem;
+  }
+
+  /* Game Container */
+  .game-stage {
+    background: white;
+    border-radius: 28px;
+    padding: 24px 18px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    display: none;
+  }
+  .game-stage.active { display: block; animation: popIn 0.25s ease; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .game-title { font-size: 1.5rem; color: var(--primary); margin: 0 0 6px; }
+  .game-inst { font-size: 1.05rem; color: #546E7A; margin: 0 0 20px; }
+
+  /* Interactive Tiles */
+  .choice-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .tile {
+    background: #F5F7FA;
+    border: 4px solid #CFD8DC;
+    border-radius: 20px;
+    padding: 16px 22px;
+    font-size: 2.4rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    min-width: 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile span.label { font-size: 1rem; font-weight: bold; margin-top: 6px; color: var(--text); }
+  .tile.selected { border-color: #42A5F5; background: #E3F2FD; transform: scale(1.06); }
+  .tile.matched, .tile.correct { border-color: #66BB6A; background: #E8F5E9; animation: bounce 0.4s; }
+  .tile.wrong { border-color: #EF5350; background: #FFEBEE; animation: shake 0.35s; }
+  
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  /* Match Game Columns */
+  .match-cols {
+    display: flex;
+    justify-content: space-around;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 24px;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 12px; }
+
+  /* Drawing Canvas */
+  .canvas-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+  .color-dot {
+    width: 36px; height: 36px; border-radius: 50%; border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer;
+  }
+  .color-dot.active { transform: scale(1.2); border-color: #37474F; }
+  canvas {
+    border: 4px solid #FFE082;
+    border-radius: 20px;
+    background: #FFFDF9;
+    touch-action: none;
+    max-width: 100%;
+    cursor: crosshair;
+  }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F9FBE7;
+    border: 2px solid #DCE775;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .check-item.done { background: #E8F5E9; border-color: #81C784; text-decoration: line-through; color: #2E7D32; }
+
+  /* Feedback Toast */
+  #feedback {
+    font-size: 1.3rem;
+    font-weight: bold;
+    min-height: 36px;
+    margin-top: 14px;
+    color: var(--green);
+  }
+  .tip-footer {
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: #78909C;
+    background: #ECEFF1;
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧩 MY FUN LEARNING GAMES ⭐</h1>
+  <p>Play • Think • Speak • Count • Create (Ages 3+)</p>
+</header>
+
+<div class="nav-bar" id="navBar" style="display:none;">
+  <button class="btn btn-home" onclick="goHome()">🏠 All Games</button>
+  <span id="starCounter" style="font-weight:bold; font-size:1.1rem; color:#F57C00;">⭐ Stars: 0</span>
+  <button class="btn" onclick="nextGame()">Next ➡️</button>
+</div>
+
+<main>
+  <!-- HOME SCREEN -->
+  <div id="homeScreen">
+    <div class="welcome-box">
+      <div style="font-size:1.15rem; font-weight:bold;">👋 Hello! What is your name?</div>
+      <input type="text" id="childName" class="name-input" placeholder="Type your name..." oninput="saveName()">
+      <p style="margin:8px 0 0; font-size:0.9rem; color:#607D8B;">Play together with a grown-up. No marks—just try, learn & have fun!</p>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div class="tip-footer">
+      <strong>Parent Tip:</strong> Keep sessions short (10–15 minutes), praise effort, and tap items to hear spoken prompts!
+    </div>
+  </div>
+
+  <!-- GAME STAGE -->
+  <div id="gameStage" class="game-stage">
+    <h2 class="game-title" id="gameTitle"></h2>
+    <p class="game-inst" id="gameInst"></p>
+    <div id="gameContent"></div>
+    <div id="feedback"></div>
+  </div>
+</main>
+
+<script>
+const GAMES = [
+  { id: 1, icon: '🍎', title: '1. Match Pictures', color: '#FF7043' },
+  { id: 2, icon: '🎨', title: '2. Colour Hunt', color: '#42A5F5' },
+  { id: 3, icon: '🔢', title: '3. Count Objects', color: '#66BB6A' },
+  { id: 4, icon: '🔄', title: '4. What Comes Next?', color: '#AB47BC' },
+  { id: 5, icon: '🐘', title: '5. Big or Small?', color: '#FFA726' },
+  { id: 6, icon: '🔺', title: '6. Shapes Around Us', color: '#26A69A' },
+  { id: 7, icon: '🦁', title: '7. Animal Sounds', color: '#EC407A' },
+  { id: 8, icon: '🔤', title: '8. Letter Hunt', color: '#5C6BC0' },
+  { id: 9, icon: '🧐', title: '9. Odd One Out', color: '#8D6E63' },
+  { id: 10, icon: '🖍️', title: '10. Draw & Colour', color: '#FFCA28' },
+  { id: 11, icon: '🐰', title: '11. Fun Movement', color: '#29B6F6' },
+  { id: 12, icon: '🌟', title: '12. Daily Challenges', color: '#9CCC65' }
+];
+
+let currentGameId = 0;
+let stars = 0;
+let completed = {};
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.rate = 0.92;
+    msg.pitch = 1.15;
+    window.speechSynthesis.speak(msg);
+  }
+}
+
+function addStar(gameId) {
+  if (!completed[gameId]) {
+    completed[gameId] = true;
+    stars++;
+    document.getElementById('starCounter').textContent = `⭐ Stars: ${stars}`;
+  }
+}
+
+function setFeedback(msg, good = true) {
+  const fb = document.getElementById('feedback');
+  fb.style.color = good ? '#43A047' : '#E53935';
+  fb.textContent = msg;
+  speak(msg.replace(/[^\w\s!?,']/g, ''));
+}
+
+function saveName() {
+  localStorage.setItem('kidName', document.getElementById('childName').value);
+}
+
+function renderMenu() {
+  const saved = localStorage.getItem('kidName');
+  if (saved) document.getElementById('childName').value = saved;
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = GAMES.map(g => `
+    <div class="game-card" style="border-bottom-color:${g.color}" onclick="openGame(${g.id})">
+      <span class="badge">${completed[g.id] ? '⭐' : ''}</span>
+      <span class="icon">${g.icon}</span>
+      <div class="title">${g.title}</div>
+    </div>
+  `).join('');
+}
+
+function goHome() {
+  currentGameId = 0;
+  document.getElementById('homeScreen').style.display = 'block';
+  document.getElementById('gameStage').classList.remove('active');
+  document.getElementById('navBar').style.display = 'none';
+  renderMenu();
+}
+
+function nextGame() {
+  const next = currentGameId < 12 ? currentGameId + 1 : 1;
+  openGame(next);
+}
+
+function openGame(id) {
+  currentGameId = id;
+  document.getElementById('homeScreen').style.display = 'none';
+  document.getElementById('navBar').style.display = 'flex';
+  const stage = document.getElementById('gameStage');
+  stage.classList.remove('active');
+  void stage.offsetWidth;
+  stage.classList.add('active');
+  document.getElementById('feedback').textContent = '';
+
+  const g = GAMES.find(x => x.id === id);
+  document.getElementById('gameTitle').textContent = `${g.icon} ${g.title}`;
+
+  if (id === 1) loadMatchGame();
+  else if (id === 2) loadColourHunt();
+  else if (id === 3) loadCountGame();
+  else if (id === 4) loadPatternGame();
+  else if (id === 5) loadBigSmallGame();
+  else if (id === 6) loadShapesGame();
+  else if (id === 7) loadAnimalSounds();
+  else if (id === 8) loadLetterHunt();
+  else if (id === 9) loadOddOneOut();
+  else if (id === 10) loadDrawPad();
+  else if (id === 11) loadMovementGame();
+  else if (id === 12) loadDailyChallenges();
+}
+
+/* 1. MATCH PICTURES */
+function loadMatchGame() {
+  document.getElementById('gameInst').textContent = 'Tap one picture on the left, then tap the matching picture on the right!';
+  const left = ['🍎', '🐶', '⚽', '🚗', '🐱', '🍌'];
+  const right = ['🍌', '🐱', '🍎', '⚽', '🚗', '🐶'];
+  let selLeft = null;
+  let matchedCount = 0;
+
+  const content = document.getElementById('gameContent');
+  content.innerHTML = `
+    <div class="match-cols">
+      <div class="match-col" id="leftCol">
+        ${left.map((item, idx) => `<div class="tile" data-side="L" data-val="${item}" id="L${idx}">${item}</div>`).join('')}
+      </div>
+      <div class="match-col" id="rightCol">
+        ${right.map((item, idx) => `<div class="tile" data-side="R" data-val="${item}" id="R${idx}">${item}</div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  content.querySelectorAll('.tile').forEach(tile => {
+    tile.onclick = () => {
+      if (tile.classList.contains('matched')) return;
+      if (tile.dataset.side === 'L') {
+        content.querySelectorAll('[data-side="L"]').forEach(t => t.classList.remove('selected'));
+        tile.classList.add('selected');
+        selLeft = tile;
+      } else if (selLeft) {
+        if (selLeft.dataset.val === tile.dataset.val) {
+          selLeft.classList.remove('selected');
+          selLeft.classList.add('matched');
+          tile.classList.add('matched');
+          selLeft = null;
+          matchedCount++;
+          setFeedback('Great match! 🌟', true);
+          if (matchedCount === left.length) {
+            addStar(1);
+            setFeedback('Yay! You matched all 6 pictures! 🎉', true);
+          }
+        } else {
+          tile.classList.add('wrong');
+          setFeedback('Try again! Look closely 👀', false);
+          setTimeout(() => tile.classList.remove('wrong'), 450);
+        }
+      }
+    };
+  });
+}
+
+/* 2. COLOUR HUNT */
+function loadColourHunt() {
+  document.getElementById('gameInst').textContent = 'Find something around your house in each colour, then tap it to check it off!';
+  const colours = [
+    { dot: '🔴', name: 'RED', hex: '#EF5350' },
+    { dot: '🔵', name: 'BLUE', hex: '#42A5F5' },
+    { dot: '🟡', name: 'YELLOW', hex: '#FFCA28' },
+    { dot: '🟢', name: 'GREEN', hex: '#66BB6A' },
+    { dot: '🟠', name: 'ORANGE', hex: '#FFA726' },
+    { dot: '🟣', name: 'PURPLE', hex: '#AB47BC' }
+  ];
+  let found = 0;
+  const content = document.getElementById('gameContent');
+  content.innerHTML = `<div class="choice-grid">
+    ${colours.map(c => `
+      <div class="tile" style="border-color:${c.hex}; min-width:130px;" onclick="toggleColour(this, '${c.name}')">
+        <div>${c.dot}</div>
+        <span class="label">${c.name}</span>
+        <span class="status" style="font-size:0.85rem; color:#78909C; margin-top:4px;">Tap when found!</span>
+      </div>
+    `).join('')}
+  </div>`;
+  window.toggleColour = (el, name) => {
+    if (!el.classList.contains('matched')) {
+      el.classList.add('matched');
+      el.querySelector('.status').textContent = '✅ Found!';
+      found++;
+      setFeedback(`Awesome! You found something ${name}!`, true);
+      if (found === colours.length) addStar(2);
+    }
+  };
+}
+
+/* 3. COUNT THE OBJECTS */
+function loadCountGame() {
+  const rounds = [
+    { emoji: '🍓', count: 2, name: 'strawberries' },
+    { emoji: '⭐', count: 3, name: 'stars' },
+    { emoji: '🐠', count: 4, name: 'fish' },
+    { emoji: '🍌', count: 5, name: 'bananas' },
+    { emoji: '🚗', count: 2, name: 'cars' },
+    { emoji: '🦋', count: 6, name: 'butterflies' }
+  ];
+  let idx = 0;
+  function renderRound() {
+    const r = rounds[idx];
+    document.getElementById('gameInst').textContent = `Count the ${r.name} aloud, then tap the right number! (${idx + 1}/${rounds.length})`;
+    const pics = Array(r.count).fill(r.emoji).join(' ');
+    document.getElementById('gameContent').innerHTML = `
+      <div style="font-size:3.2rem; margin:20px 0; letter-spacing:8px;">${pics}</div>
+      <div class="choice-grid">
+        ${[1, 2, 3, 4, 5, 6].map(n => `<div class="tile" onclick="checkCount(${n}, ${r.count}, this)"><strong>${n}</strong></div>`).join('')}
+      </div>
+    `;
+  }
+  window.checkCount = (chosen, ans, el) => {
+    if (chosen === ans) {
+      el.classList.add('correct');
+      setFeedback(`Yes! ${ans} ${rounds[idx].name}! 🌟`, true);
+      setTimeout(() => {
+        idx++;
+        if (idx < rounds.length) {
+          document.getElementById('feedback').textContent = '';
+          renderRound();
+        } else {
+          addStar(3);
+          setFeedback('Super counting! You counted them all! 🎉', true);
+        }
+      }, 900);
+    } else {
+      el.classList.add('wrong');
+      setFeedback('Count each picture with your finger and try again!', false);
+      setTimeout(() => el.classList.remove('wrong'), 450);
+    }
+  };
+  renderRound();
+}
+
+/* 4. WHAT COMES NEXT? */
+function loadPatternGame() {
+  const patterns = [
+    { seq: ['🍎', '🍌', '🍎', '🍌', '🍎'], ans: '🍌', opts: ['🍎', '🍌', '🍇'] },
+    { seq: ['🔴', '🔵', '🔴', '🔵', '🔴'], ans: '🔵', opts: ['🟢', '🔴', '🔵'] },
+    { seq: ['🐶', '🐱', '🐶', '🐱', '🐶'], ans: '🐱', opts: ['🐱', '🐶', '🐸'] },
+    { seq: ['⭐', '⭐', '🌙', '⭐', '⭐'], ans: '🌙', opts: ['⭐', '☀️', '🌙'] }
+  ];
+  let idx = 0;
+  function renderPattern() {
+    const p = patterns[idx];
+    document.getElementById('gameInst').textContent = `Look at the pattern. Tap what comes next! (${idx + 1}/${patterns.length})`;
+    document.getElementById('gameContent').innerHTML = `
+      <div style="font-size:2.6rem; margin:20px 0; background:#FFF8E1; padding:16px; border-radius:20px;">
+        ${p.seq.join(' &nbsp; ')} &nbsp; ❓
+      </div>
+      <div class="choice-grid">
+        ${p.opts.map(o => `<div class="tile" onclick="checkPattern('${o}', '${p.ans}', this)">${o}</div>`).join('')}
+      </div>
+    `;
+  }
+  window.checkPattern = (chosen, ans, el) => {
+    if (chosen === ans) {
+      el.classList.add('correct');
+      setFeedback('Spot on! Great pattern thinking! 🌟', true);
+      setTimeout(() => {
+        idx++;
+        if (idx < patterns.length) {
+          document.getElementById('feedback').textContent = '';
+          renderPattern();
+        } else {
+          addStar(4);
+          setFeedback('You solved every pattern! 🎉', true);
+        }
+      }, 900);
+    } else {
+      el.classList.add('wrong');
+      setFeedback('Say the pattern aloud and try again!', false);
+      setTimeout(() => el.classList.remove('wrong'), 450);
+    }
+  };
+  renderPattern();
+}
+
+/* 5. BIG OR SMALL? */
+function loadBigSmallGame() {
+  const pairs = [
+    { big: '🐘', bigName: 'Elephant', small: '🐭', smallName: 'Mouse' },
+    { big: '🍉', bigName: 'Watermelon', small: '🍇', smallName: 'Grapes' },
+    { big: '🚌', bigName: 'Bus', small: '🚲', smallName: 'Bicycle' },
+    { big: '🦒', bigName: 'Giraffe', small: '🐜', smallName: 'Ant' }
+  ];
+  let idx = 0;
+  function renderPair() {
+    const p = pairs[idx];
+    document.getElementById('gameInst').textContent = `Tap the BIG object! (${idx + 1}/${pairs.length})`;
+    const items = idx % 2 === 0
+      ? [{ e: p.big, n: p.bigName, isBig: true }, { e: p.small, n: p.smallName, isBig: false }]
+      : [{ e: p.small, n: p.smallName, isBig: false }, { e: p.big, n: p.bigName, isBig: true }];
+    document.getElementById('gameContent').innerHTML = `
+      <div class="choice-grid" style="gap:28px; margin-top:24px;">
+        ${items.map(it => `
+          <div class="tile" style="padding:24px 32px; font-size:${it.isBig ? '4rem' : '2.2rem'};" onclick="checkBig(${it.isBig}, '${p.bigName}', this)">
+            ${it.e}
+            <span class="label">${it.n}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  window.checkBig = (isBig, bigName, el) => {
+    if (isBig) {
+      el.classList.add('correct');
+      setFeedback(`Yes! The ${bigName} is BIG! 🌟`, true);
+      setTimeout(() => {
+        idx++;
+        if (idx < pairs.length) {
+          document.getElementById('feedback').textContent = '';
+          renderPair();
+        } else {
+          addStar(5);
+          setFeedback('You know BIG and SMALL! 🎉', true);
+        }
+      }, 900);
+    } else {
+      el.classList.add('wrong');
+      setFeedback('That one is small! Tap the BIG one.', false);
+      setTimeout(() => el.classList.remove('wrong'), 450);
+    }
+  };
+  renderPair();
+}
+
+/* 6. SHAPES AROUND US */
+function loadShapesGame() {
+  document.getElementById('gameInst').textContent = 'Tap each shape to hear its name and an example. Find one around your room!';
+  const shapes = [
+    { icon: '⚪', name: 'CIRCLE', clue: 'A clock can be a circle.' },
+    { icon: '🟥', name: 'SQUARE', clue: 'A window can look like a square.' },
+    { icon: '🔺', name: 'TRIANGLE', clue: 'A slice of sandwich can look like a triangle.' },
+    { icon: '▭', name: 'RECTANGLE', clue: 'A door can look like a rectangle.' },
+    { icon: '⭐', name: 'STAR', clue: 'Look for a star in the sky!' }
+  ];
+  let tapped = 0;
+  document.getElementById('gameContent').innerHTML = `
+    <div class="choice-grid">
+      ${shapes.map(s => `
+        <div class="tile" style="min-width:140px;" onclick="tapShape(this, '${s.name}', '${s.clue}')">
+          <div>${s.icon}</div>
+          <span class="label">${s.name}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div id="shapeClue" style="font-size:1.2rem; font-weight:bold; color:#00897B; margin-top:16px;"></div>
+  `;
+  window.tapShape = (el, name, clue) => {
+    if (!el.classList.contains('matched')) {
+      el.classList.add('matched');
+      tapped++;
+      if (tapped === shapes.length) addStar(6);
+    }
+    document.getElementById('shapeClue').textContent = `${name}: ${clue}`;
+    speak(`${name}. ${clue}`);
+  };
+}
+
+/* 7. ANIMAL SOUND GAME */
+function loadAnimalSounds() {
+  document.getElementById('gameInst').textContent = 'Tap an animal and make its sound together!';
+  const animals = [
+    { e: '🐶', name: 'Dog', sound: 'Woof woof!' },
+    { e: '🐱', name: 'Cat', sound: 'Meow!' },
+    { e: '🐄', name: 'Cow', sound: 'Moo!' },
+    { e: '🦆', name: 'Duck', sound: 'Quack quack!' },
+    { e: '🦁', name: 'Lion', sound: 'Roar!' },
+    { e: '🐑', name: 'Sheep', sound: 'Baa baa!' },
+    { e: '🐸', name: 'Frog', sound: 'Ribbit!' },
+    { e: '🐘', name: 'Elephant', sound: 'Trumpet sound! Pawoo!' }
+  ];
+  let heard = 0;
+  document.getElementById('gameContent').innerHTML = `
+    <div class="choice-grid">
+      ${animals.map(a => `
+        <div class="tile" style="min-width:120px;" onclick="playAnimal(this, '${a.name}', '${a.sound}')">
+          <div>${a.e}</div>
+          <span class="label">${a.name}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  window.playAnimal = (el, name, sound) => {
+    if (!el.classList.contains('matched')) {
+      el.classList.add('matched');
+      heard++;
+      if (heard === animals.length) addStar(7);
+    }
+    setFeedback(`${name} says: ${sound}`, true);
+  };
+}
+
+/* 8. LETTER HUNT */
+function loadLetterHunt() {
+  const rounds = [
+    { target: 'A', letters: ['A', 'B', 'C', 'A', 'D', 'A', 'E', 'F', 'A'] },
+    { target: 'B', letters: ['D', 'B', 'A', 'C', 'B', 'E', 'B', 'F', 'G'] },
+    { target: 'M', letters: ['N', 'M', 'O', 'P', 'M', 'Q', 'R', 'M', 'S'] },
+    { target: 'S', letters: ['A', 'S', 'T', 'U', 'S', 'V', 'W', 'S', 'X'] }
+  ];
+  let idx = 0;
+  function renderLetters() {
+    const r = rounds[idx];
+    let found = 0;
+    const totalTargets = r.letters.filter(x => x === r.target).length;
+    document.getElementById('gameInst').innerHTML = `Find and tap all the letter <strong style="font-size:1.4rem; color:#E53935;">${r.target}</strong>!`;
+    speak(`Find the letter ${r.target}`);
+    document.getElementById('gameContent').innerHTML = `
+      <div class="choice-grid" style="max-width:360px; margin:0 auto;">
+        ${r.letters.map(l => `<div class="tile" style="min-width:85px; font-weight:bold;" onclick="pickLetter(this, '${l}', '${r.target}')">${l}</div>`).join('')}
+      </div>
+    `;
+    window.pickLetter = (el, l, target) => {
+      if (el.classList.contains('matched')) return;
+      if (l === target) {
+        el.classList.add('matched');
+        found++;
+        setFeedback(`Found ${target}!`, true);
+        if (found === totalTargets) {
+          setTimeout(() => {
+            idx++;
+            if (idx < rounds.length) {
+              document.getElementById('feedback').textContent = '';
+              renderLetters();
+            } else {
+              addStar(8);
+              setFeedback('Super Letter Hunter! 🎉', true);
+            }
+          }, 850);
+        }
+      } else {
+        el.classList.add('wrong');
+        setFeedback(`That is ${l}. Look for ${target}!`, false);
+        setTimeout(() => el.classList.remove('wrong'), 450);
+      }
+    };
+  }
+  renderLetters();
+}
+
+/* 9. WHICH ONE DOES NOT BELONG? */
+function loadOddOneOut() {
+  const puzzles = [
+    { items: ['🍎', '🍌', '🍇', '🚗'], odd: '🚗', reason: 'A car is not a fruit!' },
+    { items: ['🐶', '🐱', '🐰', '🥕'], odd: '🥕', reason: 'A carrot is not an animal!' },
+    { items: ['🚗', '🚌', '🚕', '🍉'], odd: '🍉', reason: 'A watermelon is not a vehicle!' },
+    { items: ['🔴', '🟡', '🟢', '🐸'], odd: '🐸', reason: 'A frog is not a colour dot!' }
+  ];
+  let idx = 0;
+  function renderOdd() {
+    const p = puzzles[idx];
+    document.getElementById('gameInst').textContent = `Tap the picture that is different from the others! (${idx + 1}/${puzzles.length})`;
+    document.getElementById('gameContent').innerHTML = `
+      <div class="choice-grid" style="margin-top:24px;">
+        ${p.items.map(it => `<div class="tile" style="font-size:3rem;" onclick="checkOdd('${it}', '${p.odd}', '${p.reason}', this)">${it}</div>`).join('')}
+      </div>
+    `;
+  }
+  window.checkOdd = (chosen, odd, reason, el) => {
+    if (chosen === odd) {
+      el.classList.add('correct');
+      setFeedback(`Yes! ${reason} 🌟`, true);
+      setTimeout(() => {
+        idx++;
+        if (idx < puzzles.length) {
+          document.getElementById('feedback').textContent = '';
+          renderOdd();
+        } else {
+          addStar(9);
+          setFeedback('Great thinking! You found every odd one out! 🎉', true);
+        }
+      }, 1100);
+    } else {
+      el.classList.add('wrong');
+      setFeedback('Look at all four pictures—which one is different?', false);
+      setTimeout(() => el.classList.remove('wrong'), 450);
+    }
+  };
+  renderOdd();
+}
+
+/* 10. DRAW AND COLOUR */
+function loadDrawPad() {
+  document.getElementById('gameInst').textContent = 'Draw your favourite fruit, animal, or toy with your finger!';
+  const palette = ['#EF5350', '#42A5F5', '#FFCA28', '#66BB6A', '#FFA726', '#AB47BC', '#5D4037', '#263238'];
+  let currentColor = palette[0];
+  document.getElementById('gameContent').innerHTML = `
+    <div class="canvas-tools">
+      ${palette.map((c, i) => `<div class="color-dot ${i===0?'active':''}" style="background:${c}" onclick="setBrushColor('${c}', this)"></div>`).join('')}
+      <button class="btn" style="padding:6px 14px; font-size:0.9rem;" onclick="clearPad()">🗑️ Clear</button>
+      <button class="btn btn-green" style="padding:6px 14px; font-size:0.9rem;" onclick="finishDrawing()">⭐ Done!</button>
+    </div>
+    <canvas id="drawCanvas" width="540" height="320"></canvas>
+  `;
+  const canvas = document.getElementById('drawCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.lineWidth = 8;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = currentColor;
+  let drawing = false;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+  function start(e) { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+  function move(e) { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+  function end() { drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  canvas.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
+
+  window.setBrushColor = (c, el) => {
+    ctx.strokeStyle = c;
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+    el.classList.add('active');
+  };
+  window.clearPad = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+  window.finishDrawing = () => {
+    addStar(10);
+    setFeedback('What a wonderful drawing, artist! 🎨🌟', true);
+  };
+}
+
+/* 11. FUN MOVEMENT GAME */
+function loadMovementGame() {
+  document.getElementById('gameInst').textContent = 'Do each playful action with a grown-up, then tap the card!';
+  const moves = [
+    { icon: '👏', text: 'Clap your hands 5 times.' },
+    { icon: '🦶', text: 'Stamp your feet 3 times.' },
+    { icon: '🐰', text: 'Hop like a bunny (with an adult nearby).' },
+    { icon: '🦋', text: 'Flap your arms like a butterfly.' },
+    { icon: '🙆', text: 'Stretch up tall like a tree.' },
+    { icon: '😊', text: 'Smile and say: I can do it!' }
+  ];
+  let done = 0;
+  document.getElementById('gameContent').innerHTML = moves.map((m, i) => `
+    <div class="check-item" onclick="completeMove(this, '${m.text}')">
+      <span style="font-size:2rem;">${m.icon}</span>
+      <span style="flex:1; font-weight:bold;">${m.text}</span>
+      <span class="tick" style="font-size:1.5rem;">⬜</span>
+    </div>
+  `).join('');
+  window.completeMove = (el, txt) => {
+    if (!el.classList.contains('done')) {
+      el.classList.add('done');
+      el.querySelector('.tick').textContent = '✅';
+      done++;
+      setFeedback('Great job moving your body! 🌟', true);
+      if (done === moves.length) {
+        addStar(11);
+        setFeedback('You did it, superstar! I can do it! 🎉', true);
+      }
+    } else {
+      speak(txt);
+    }
+  };
+}
+
+/* 12. LITTLE EVERYDAY CHALLENGES */
+function loadDailyChallenges() {
+  document.getElementById('gameInst').textContent = 'Try one small activity each day with a grown-up and tap to check it off!';
+  const days = [
+    'Day 1: Name 3 things you can eat.',
+    'Day 2: Find 2 round objects.',
+    'Day 3: Bring something that is BLUE.',
+    'Day 4: Count 5 toys.',
+    'Day 5: Name an animal that can fly.',
+    'Day 6: Say your full name.',
+    'Day 7: Name one thing that is BIG and one that is SMALL.',
+    'Day 8: Sing your favourite rhyme.'
+  ];
+  let savedDays = JSON.parse(localStorage.getItem('dailyChecks') || '{}');
+  document.getElementById('gameContent').innerHTML = days.map((d, i) => `
+    <div class="check-item ${savedDays[i] ? 'done' : ''}" onclick="toggleDay(this, ${i}, '${d}')">
+      <span class="tick" style="font-size:1.5rem;">${savedDays[i] ? '✅' : '⬜'}</span>
+      <span style="flex:1; font-weight:bold;">${d}</span>
+    </div>
+  `).join('');
+  window.toggleDay = (el, idx, txt) => {
+    savedDays[idx] = !savedDays[idx];
+    localStorage.setItem('dailyChecks', JSON.stringify(savedDays));
+    el.classList.toggle('done');
+    el.querySelector('.tick').textContent = savedDays[idx] ? '✅' : '⬜';
+    if (savedDays[idx]) {
+      setFeedback('Challenge completed! Superstar! 🌟', true);
+      if (Object.values(savedDays).filter(Boolean).length >= 3) addStar(12);
+    }
+  };
+}
+
+renderMenu();
+</script>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My First Learning Book - Interactive App</title>
+<style>
+  :root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --purple: #A882DD;
+    --blue: #54A0FF;
+    --green: #1DD1A1;
+    --bg: #FFFDF7;
+    --text: #2D3436;
+    --card-bg: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A1C4FD 100%);
+    text-align: center;
+    padding: 24px 16px;
+    border-bottom: 6px solid var(--accent);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    color: #2D3436;
+    text-shadow: 2px 2px 0px #FFF;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #4A4A4A;
+  }
+
+  .emoji-banner {
+    font-size: 2rem;
+    margin-top: 8px;
+    letter-spacing: 8px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    background: #FFF;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .nav-btn {
+    border: none;
+    background: #F1F2F6;
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 0 #DFE4EA;
+  }
+
+  .nav-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-btn.active {
+    background: var(--primary);
+    color: #FFF;
+    box-shadow: 0 3px 0 #D64545;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    text-align: center;
+    background: var(--accent);
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 3px dashed #F9CA24;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+    color: #2D3436;
+  }
+
+  .section-header p {
+    font-size: 1.05rem;
+    margin-top: 4px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 18px 12px;
+    text-align: center;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.07);
+    border: 3px solid #EAEAEA;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+    user-select: none;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: scale(1.04);
+    border-color: var(--secondary);
+  }
+
+  .card:active {
+    transform: scale(0.97);
+  }
+
+  .card .emoji {
+    font-size: 3.4rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .card .letter {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary);
+  }
+
+  .card .label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text);
+  }
+
+  .card .sub-label {
+    font-size: 0.9rem;
+    color: #636E72;
+    margin-top: 4px;
+  }
+
+  .trace-btn {
+    margin-top: 10px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .trace-btn:hover {
+    background: #3DBBB3;
+  }
+
+  /* Colour cards */
+  .colour-card {
+    color: #FFF;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+  .colour-card.light-bg {
+    color: #2D3436;
+    text-shadow: none;
+  }
+
+  /* Form / All About Me */
+  .form-box {
+    background: #FFF;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+    border: 3px solid var(--blue);
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: #2D3436;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1.1rem;
+    border: 2px solid #DFE6E9;
+    border-radius: 14px;
+    outline: none;
+  }
+
+  .form-group input:focus {
+    border-color: var(--blue);
+  }
+
+  .save-btn {
+    background: var(--green);
+    color: #FFF;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #10AC84;
+  }
+
+  .save-btn:active {
+    transform: translateY(2px);
+  }
+
+  /* Rhymes */
+  .rhyme-card {
+    background: #FFF;
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    border-left: 8px solid var(--purple);
+  }
+
+  .rhyme-card h3 {
+    font-size: 1.45rem;
+    color: var(--purple);
+    margin-bottom: 10px;
+  }
+
+  .rhyme-card p {
+    font-size: 1.15rem;
+    white-space: pre-line;
+    margin-bottom: 14px;
+  }
+
+  .read-btn {
+    background: var(--purple);
+    color: #FFF;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Games */
+  .game-box {
+    background: #FFF;
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.06);
+    border: 2px solid #FFEAA7;
+  }
+
+  .game-box h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: #E17055;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .choice-btn {
+    font-size: 1.4rem;
+    padding: 12px 20px;
+    border-radius: 16px;
+    border: 2px solid #DFE6E9;
+    background: #F8F9FA;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .choice-btn.correct {
+    background: #55EFC4;
+    border-color: #00B894;
+  }
+
+  .choice-btn.wrong {
+    background: #FF7675;
+    border-color: #D63031;
+    color: #FFF;
+  }
+
+  .finger-btn {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--blue);
+    background: #FFF;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .finger-btn.counted {
+    background: var(--blue);
+    color: #FFF;
+  }
+
+  .inline-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .inline-inputs input {
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #DFE6E9;
+    font-size: 1rem;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  /* Tracing Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal-content {
+    background: #FFF;
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  canvas {
+    border: 3px dashed var(--secondary);
+    border-radius: 18px;
+    background: #FAFAFA;
+    touch-action: none;
+    cursor: crosshair;
+    margin: 14px 0;
+    max-width: 100%;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn-clear {
+    background: #FF7675;
+    color: #FFF;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .btn-close {
+    background: #636E72;
+    color: #FFF;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  footer {
+    max-width: 960px;
+    margin: 30px auto 0;
+    padding: 20px;
+    background: #FFF9DB;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid #FFE066;
+  }
+
+  footer h3 {
+    color: #F08C00;
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+
+  .parent-tip {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #5C5F66;
+    background: #FFF;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .status-msg {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #00B894;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MY FIRST LEARNING BOOK</h1>
+  <p>A fun interactive workbook for children aged 3+</p>
+  <div class="emoji-banner">👶 🌈 🧸 📚 ⭐</div>
+  <p style="margin-top:8px; font-size:0.95rem;">Tap any card to hear the word! Learn a little every day.</p>
+</header>
+
+<nav id="nav-bar">
+  <button class="nav-btn active" onclick="showSection('alphabet', this)">1. Alphabet</button>
+  <button class="nav-btn" onclick="showSection('fruits', this)">2. Fruits</button>
+  <button class="nav-btn" onclick="showSection('vegetables', this)">3. Vegetables</button>
+  <button class="nav-btn" onclick="showSection('animals', this)">4. Animals</button>
+  <button class="nav-btn" onclick="showSection('colours', this)">5. Colours</button>
+  <button class="nav-btn" onclick="showSection('aboutme', this)">6. All About Me</button>
+  <button class="nav-btn" onclick="showSection('rhymes', this)">7. Rhymes</button>
+  <button class="nav-btn" onclick="showSection('games', this)">8. Games</button>
+</nav>
+
+<main>
+  <!-- 1. ALPHABET -->
+  <section id="alphabet" class="section active">
+    <div class="section-header">
+      <h2>1. ALPHABET A TO Z</h2>
+      <p>Tap a card to say the letter and word. Tap "Trace" to practice writing!</p>
+    </div>
+    <div class="grid" id="alphabet-grid"></div>
+  </section>
+
+  <!-- 2. FRUITS -->
+  <section id="fruits" class="section">
+    <div class="section-header">
+      <h2>2. FRUITS</h2>
+      <p>Tap a fruit to hear its name. Which fruit do you like?</p>
+    </div>
+    <div class="grid" id="fruits-grid"></div>
+    <div class="form-box" style="margin-top: 20px;">
+      <div class="form-group">
+        <label for="fav-fruit">My favourite fruit is:</label>
+        <input type="text" id="fav-fruit" placeholder="Type or tap a fruit above...">
+      </div>
+      <button class="save-btn" onclick="saveProfile()">Save Favourite Fruit ⭐</button>
+      <div class="status-msg" id="fruit-status"></div>
+    </div>
+  </section>
+
+  <!-- 3. VEGETABLES -->
+  <section id="vegetables" class="section">
+    <div class="section-header">
+      <h2>3. VEGETABLES</h2>
+      <p>Tap each vegetable to say its name. Can you find these at home?</p>
+    </div>
+    <div class="grid" id="vegetables-grid"></div>
+    <div class="form-box" style="margin-top: 20px; text-align: center;">
+      <h3 id="veg-counter" style="font-size: 1.4rem; color: var(--green);">I have tapped 0 out of 12 vegetables!</h3>
+    </div>
+  </section>
+
+  <!-- 4. ANIMALS -->
+  <section id="animals" class="section">
+    <div class="section-header">
+      <h2>4. ANIMALS</h2>
+      <p>Tap an animal to hear its name and sound!</p>
+    </div>
+    <div class="grid" id="animals-grid"></div>
+  </section>
+
+  <!-- 5. COLOURS -->
+  <section id="colours" class="section">
+    <div class="section-header">
+      <h2>5. COLOURS</h2>
+      <p>Tap a colour to hear its name. Find something at home with each colour!</p>
+    </div>
+    <div class="grid" id="colours-grid"></div>
+  </section>
+
+  <!-- 6. ALL ABOUT ME & BODY PARTS -->
+  <section id="aboutme" class="section">
+    <div class="section-header">
+      <h2>6. ALL ABOUT ME & BODY PARTS</h2>
+      <p>Fill in your details with an adult and tap the body parts below!</p>
+    </div>
+    <div class="form-box">
+      <div class="form-group">
+        <label for="child-name">My name is:</label>
+        <input type="text" id="child-name" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label for="child-age">I am ______ years old:</label>
+        <input type="number" id="child-age" placeholder="Age (e.g. 3, 4, 5)">
+      </div>
+      <div class="form-group">
+        <label for="mother-name">My mother's name is:</label>
+        <input type="text" id="mother-name" placeholder="Enter mother's name">
+      </div>
+      <div class="form-group">
+        <label for="father-name">My father's name is:</label>
+        <input type="text" id="father-name" placeholder="Enter father's name">
+      </div>
+      <div class="form-group">
+        <label for="city-name">I live in:</label>
+        <input type="text" id="city-name" placeholder="Enter your city or town">
+      </div>
+      <button class="save-btn" onclick="saveProfile()">Save My Info 💛</button>
+      <div class="status-msg" id="profile-status"></div>
+    </div>
+
+    <div class="section-header">
+      <h2>BODY PARTS</h2>
+      <p>Tap each picture and point to your own body part!</p>
+    </div>
+    <div class="grid" id="body-grid"></div>
+  </section>
+
+  <!-- 7. EASY RHYMES & POEMS -->
+  <section id="rhymes" class="section">
+    <div class="section-header">
+      <h2>7. EASY RHYMES & POEMS</h2>
+      <p>Tap "Listen" to hear the rhyme read aloud!</p>
+    </div>
+    <div id="rhymes-container"></div>
+  </section>
+
+  <!-- 8. LITTLE LEARNING GAMES -->
+  <section id="games" class="section">
+    <div class="section-header">
+      <h2>8. LITTLE LEARNING GAMES</h2>
+      <p>Play these fun mini-games and earn gold stars!</p>
+    </div>
+
+    <div class="game-box">
+      <h3>1. Find the letter A:</h3>
+      <div class="choice-row">
+        <button class="choice-btn" onclick="checkChoice(this, false, 'Try again! That is B.')">B</button>
+        <button class="choice-btn" onclick="checkChoice(this, true, 'Yay! You found A! ⭐')">A</button>
+        <button class="choice-btn" onclick="checkChoice(this, false, 'Try again! That is C.')">C</button>
+        <button class="choice-btn" onclick="checkChoice(this, false, 'Try again! That is M.')">M</button>
+      </div>
+    </div>
+
+    <div class="game-box">
+      <h3>2. Tap something RED:</h3>
+      <div class="choice-row">
+        <button class="choice-btn" onclick="checkChoice(this, false, 'That is a yellow banana!')">🍌 Banana</button>
+        <button class="choice-btn" onclick="checkChoice(this, false, 'That is a green leaf!')">🍃 Leaf</button>
+        <button class="choice-btn" onclick="checkChoice(this, true, 'Super! A strawberry is RED! 🍓')">🍓 Strawberry</button>
+        <button class="choice-btn" onclick="checkChoice(this, false, 'That is blue blueberries!')">🫐 Blueberries</button>
+      </div>
+    </div>
+
+    <div class="game-box">
+      <h3>3. Name three fruits:</h3>
+      <div class="inline-inputs">
+        <input type="text" placeholder="Fruit 1">
+        <input type="text" placeholder="Fruit 2">
+        <input type="text" placeholder="Fruit 3">
+      </div>
+    </div>
+
+    <div class="game-box">
+      <h3>4. Name three animals:</h3>
+      <div class="inline-inputs">
+        <input type="text" placeholder="Animal 1">
+        <input type="text" placeholder="Animal 2">
+        <input type="text" placeholder="Animal 3">
+      </div>
+    </div>
+
+    <div class="game-box">
+      <h3>5. Count your fingers (Tap each number from 1 to 5):</h3>
+      <div class="choice-row">
+        <button class="finger-btn" onclick="countFinger(this, 1)">1</button>
+        <button class="finger-btn" onclick="countFinger(this, 2)">2</button>
+        <button class="finger-btn" onclick="countFinger(this, 3)">3</button>
+        <button class="finger-btn" onclick="countFinger(this, 4)">4</button>
+        <button class="finger-btn" onclick="countFinger(this, 5)">5</button>
+      </div>
+    </div>
+
+    <div class="game-box">
+      <h3>6. What sound does a dog make?</h3>
+      <div class="choice-row">
+        <button class="choice-btn" onclick="checkChoice(this, false, 'A cat says Meow!')">Meow</button>
+        <button class="choice-btn" onclick="checkChoice(this, true, 'Woof woof! Great job! 🐶')">Woof Woof</button>
+        <button class="choice-btn" onclick="checkChoice(this, false, 'A cow says Moo!')">Moo</button>
+      </div>
+    </div>
+
+    <div class="game-box">
+      <h3>7. Complete: A for ______, B for ______, C for ______</h3>
+      <div class="inline-inputs">
+        <input type="text" placeholder="A for...">
+        <input type="text" placeholder="B for...">
+        <input type="text" placeholder="C for...">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <h3>GREAT JOB! ⭐</h3>
+  <p>You are a <strong>SUPER STAR!</strong> Keep learning, talking, colouring and having fun. 💛</p>
+  <div class="parent-tip">
+    <strong>Tip for parents:</strong> Practise for 10–15 minutes at a time. Use real objects, repeat words gently, and praise every attempt.
+  </div>
+</footer>
+
+<!-- Tracing Modal -->
+<div class="modal" id="trace-modal">
+  <div class="modal-content">
+    <h2 id="trace-title" style="color: var(--primary);">Trace: A a</h2>
+    <p>Use your finger or mouse to trace the letters!</p>
+    <canvas id="trace-canvas" width="320" height="220"></canvas>
+    <div class="modal-actions">
+      <button class="btn-clear" onclick="clearCanvas()">Clear</button>
+      <button class="btn-close" onclick="closeTrace()">Done ⭐</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const alphabetData = [
+    { l: 'A a', w: 'Apple', e: '🍎' },
+    { l: 'B b', w: 'Ball', e: '⚽' },
+    { l: 'C c', w: 'Cat', e: '🐱' },
+    { l: 'D d', w: 'Dog', e: '🐶' },
+    { l: 'E e', w: 'Elephant', e: '🐘' },
+    { l: 'F f', w: 'Fish', e: '🐟' },
+    { l: 'G g', w: 'Grapes', e: '🍇' },
+    { l: 'H h', w: 'House', e: '🏠' },
+    { l: 'I i', w: 'Ice cream', e: '🍦' },
+    { l: 'J j', w: 'Juice', e: '🧃' },
+    { l: 'K k', w: 'Kite', e: '🪁' },
+    { l: 'L l', w: 'Lion', e: '🦁' },
+    { l: 'M m', w: 'Mango', e: '🥭' },
+    { l: 'N n', w: 'Nest', e: '🪺' },
+    { l: 'O o', w: 'Orange', e: '🍊' },
+    { l: 'P p', w: 'Parrot', e: '🦜' },
+    { l: 'Q q', w: 'Queen', e: '👑' },
+    { l: 'R r', w: 'Rabbit', e: '🐰' },
+    { l: 'S s', w: 'Sun', e: '☀️' },
+    { l: 'T t', w: 'Tree', e: '🌳' },
+    { l: 'U u', w: 'Umbrella', e: '☂️' },
+    { l: 'V v', w: 'Van', e: '🚐' },
+    { l: 'W w', w: 'Watch', e: '⌚' },
+    { l: 'X x', w: 'Xylophone', e: '🎵' },
+    { l: 'Y y', w: 'Yak', e: '🐂' },
+    { l: 'Z z', w: 'Zebra', e: '🦓' }
+  ];
+
+  const fruitsData = [
+    { w: 'Apple', e: '🍎' }, { w: 'Banana', e: '🍌' }, { w: 'Mango', e: '🥭' },
+    { w: 'Orange', e: '🍊' }, { w: 'Grapes', e: '🍇' }, { w: 'Watermelon', e: '🍉' },
+    { w: 'Strawberry', e: '🍓' }, { w: 'Pineapple', e: '🍍' }, { w: 'Pear', e: '🍐' },
+    { w: 'Cherry', e: '🍒' }, { w: 'Coconut', e: '🥥' }, { w: 'Lemon', e: '🍋' }
+  ];
+
+  const vegetablesData = [
+    { w: 'Carrot', e: '🥕' }, { w: 'Potato', e: '🥔' }, { w: 'Tomato', e: '🍅' },
+    { w: 'Onion', e: '🧅' }, { w: 'Broccoli', e: '🥦' }, { w: 'Cucumber', e: '🥒' },
+    { w: 'Corn', e: '🌽' }, { w: 'Brinjal', e: '🍆' }, { w: 'Capsicum', e: '🫑' },
+    { w: 'Peas', e: '🫛' }, { w: 'Spinach', e: '🥬' }, { w: 'Garlic', e: '🧄' }
+  ];
+
+  const animalsData = [
+    { w: 'Dog', e: '🐶', s: 'Woof woof!' },
+    { w: 'Cat', e: '🐱', s: 'Meow!' },
+    { w: 'Cow', e: '🐄', s: 'Moo!' },
+    { w: 'Elephant', e: '🐘', s: 'Pawoo!' },
+    { w: 'Lion', e: '🦁', s: 'Roar!' },
+    { w: 'Tiger', e: '🐯', s: 'Grrrr!' },
+    { w: 'Monkey', e: '🐒', s: 'Ooh ooh aah aah!' },
+    { w: 'Rabbit', e: '🐰', s: 'Squeak squeak!' },
+    { w: 'Bear', e: '🐻', s: 'Growl!' },
+    { w: 'Giraffe', e: '🦒', s: 'Hum hum!' },
+    { w: 'Horse', e: '🐴', s: 'Neigh!' },
+    { w: 'Sheep', e: '🐑', s: 'Baa baa!' },
+    { w: 'Zebra', e: '🦓', s: 'Whinny!' },
+    { w: 'Panda', e: '🐼', s: 'Bleat!' },
+    { w: 'Peacock', e: '🦚', s: 'May-awe!' }
+  ];
+
+  const coloursData = [
+    { w: 'RED', e: '🍓', hex: '#FF4757', light: false },
+    { w: 'BLUE', e: '🫐', hex: '#1E90FF', light: false },
+    { w: 'YELLOW', e: '🌞', hex: '#FFD32A', light: true },
+    { w: 'GREEN', e: '🍃', hex: '#2ED573', light: false },
+    { w: 'ORANGE', e: '🍊', hex: '#FF7F50', light: false },
+    { w: 'PINK', e: '🌸', hex: '#FF6B81', light: false },
+    { w: 'PURPLE', e: '🍇', hex: '#9B59B6', light: false },
+    { w: 'BLACK', e: '🐈‍⬛', hex: '#2F3542', light: false },
+    { w: 'WHITE', e: '☁️', hex: '#FFFFFF', light: true },
+    { w: 'BROWN', e: '🐻', hex: '#8B4513', light: false }
+  ];
+
+  const bodyData = [
+    { w: 'Eyes', e: '👀' }, { w: 'Ears', e: '👂' }, { w: 'Nose', e: '👃' },
+    { w: 'Mouth', e: '👄' }, { w: 'Hands', e: '✋' }, { w: 'Feet', e: '🦶' }
+  ];
+
+  const rhymesData = [
+    {
+      title: 'Twinkle, Twinkle, Little Star ⭐',
+      text: 'Twinkle, twinkle, little star,\nHow I wonder what you are.\nUp above the world so high,\nLike a diamond in the sky.'
+    },
+    {
+      title: 'Rain, Rain, Go Away 🌧️',
+      text: 'Rain, rain, go away,\nCome again another day.\nLittle children want to play,\nRain, rain, go away.'
+    },
+    {
+      title: 'Baa, Baa, Black Sheep 🐑',
+      text: 'Baa, baa, black sheep,\nHave you any wool?\nYes sir, yes sir,\nThree bags full.'
+    },
+    {
+      title: 'Little Bunny 🐰',
+      text: 'Little bunny, soft and white,\nHops around with all its might.\nWiggle ears and twitch your nose,\nOff to find a tasty rose!'
+    },
+    {
+      title: 'Clap Your Hands 👏',
+      text: 'Clap your hands, one, two, three,\nStamp your feet and dance with me.\nTurn around and touch the sky,\nWave your hands and say goodbye!'
+    }
+  ];
+
+  // Text-to-Speech helper
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.88;
+      utterance.pitch = 1.15;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  // Navigation
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Render Alphabet
+  const alphaGrid = document.getElementById('alphabet-grid');
+  alphabetData.forEach(item => {
+    const firstLetter = item.l.split(' ')[0];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <span class="emoji">${item.e}</span>
+      <div class="letter">${item.l}</div>
+      <div class="label">${item.w}</div>
+      <button class="trace-btn" onclick="event.stopPropagation(); openTrace('${item.l}')">✏️ Trace</button>
+    `;
+    card.onclick = () => speak(`${firstLetter} for ${item.w}`);
+    alphaGrid.appendChild(card);
+  });
+
+  // Render Fruits
+  const fruitsGrid = document.getElementById('fruits-grid');
+  fruitsData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<span class="emoji">${item.e}</span><div class="label">${item.w}</div>`;
+    card.onclick = () => {
+      speak(item.w);
+      document.getElementById('fav-fruit').value = item.w;
+    };
+    fruitsGrid.appendChild(card);
+  });
+
+  // Render Vegetables
+  const tappedVeggies = new Set();
+  const vegGrid = document.getElementById('vegetables-grid');
+  vegetablesData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<span class="emoji">${item.e}</span><div class="label">${item.w}</div>`;
+    card.onclick = () => {
+      speak(item.w);
+      tappedVeggies.add(item.w);
+      card.style.borderColor = '#1DD1A1';
+      document.getElementById('veg-counter').textContent = `I have tapped ${tappedVeggies.size} out of ${vegetablesData.length} vegetables!`;
+    };
+    vegGrid.appendChild(card);
+  });
+
+  // Render Animals
+  const animalsGrid = document.getElementById('animals-grid');
+  animalsData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <span class="emoji">${item.e}</span>
+      <div class="label">${item.w}</div>
+      <div class="sub-label">${item.s}</div>
+    `;
+    card.onclick = () => speak(`${item.w}. ${item.s}`);
+    animalsGrid.appendChild(card);
+  });
+
+  // Render Colours
+  const coloursGrid = document.getElementById('colours-grid');
+  coloursData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = `card colour-card ${item.light ? 'light-bg' : ''}`;
+    card.style.backgroundColor = item.hex;
+    card.innerHTML = `<span class="emoji">${item.e}</span><div class="label">${item.w}</div>`;
+    card.onclick = () => speak(item.w.toLowerCase());
+    coloursGrid.appendChild(card);
+  });
+
+  // Render Body Parts
+  const bodyGrid = document.getElementById('body-grid');
+  bodyData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<span class="emoji">${item.e}</span><div class="label">${item.w}</div>`;
+    card.onclick = () => speak(item.w);
+    bodyGrid.appendChild(card);
+  });
+
+  // Render Rhymes
+  const rhymesContainer = document.getElementById('rhymes-container');
+  rhymesData.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'rhyme-card';
+    div.innerHTML = `
+      <h3>${item.title}</h3>
+      <p>${item.text}</p>
+      <button class="read-btn">🔊 Listen to Rhyme</button>
+    `;
+    div.querySelector('button').onclick = () => speak(item.text.replace(/\n/g, ' '));
+    rhymesContainer.appendChild(div);
+  });
+
+  // Games Logic
+  function checkChoice(btn, isCorrect, msg) {
+    btn.parentElement.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong');
+    });
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    speak(msg);
+  }
+
+  function countFinger(btn, num) {
+    btn.classList.toggle('counted');
+    speak(String(num));
+  }
+
+  // Tracing Canvas Logic
+  const modal = document.getElementById('trace-modal');
+  const canvas = document.getElementById('trace-canvas');
+  const ctx = canvas.getContext('2d');
+  let currentLetters = 'A a';
+  let drawing = false;
+
+  function openTrace(letters) {
+    currentLetters = letters;
+    document.getElementById('trace-title').textContent = `Trace: ${letters}`;
+    modal.classList.add('open');
+    clearCanvas();
+    speak(`Trace ${letters.split(' ')[0]}`);
+  }
+
+  function closeTrace() {
+    modal.classList.remove('open');
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = 'bold 120px Comic Sans MS, sans-serif';
+    ctx.fillStyle = '#E0E0E0';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(currentLetters, canvas.width / 2, canvas.height / 2);
+
+    ctx.strokeStyle = '#FF6B6B';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    drawing = true;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  });
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (!drawing) return;
+    const pos = getPos(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  });
+
+  window.addEventListener('mouseup', () => { drawing = false; });
+
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    drawing = true;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (!drawing) return;
+    const pos = getPos(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', () => { drawing = false; });
+
+  // LocalStorage Profile Save/Load
+  function saveProfile() {
+    const data = {
+      name: document.getElementById('child-name').value,
+      age: document.getElementById('child-age').value,
+      mother: document.getElementById('mother-name').value,
+      father: document.getElementById('father-name').value,
+      city: document.getElementById('city-name').value,
+      fruit: document.getElementById('fav-fruit').value
+    };
+    localStorage.setItem('learningBookProfile', JSON.stringify(data));
+    document.getElementById('profile-status').textContent = 'Saved! Great job! ⭐';
+    document.getElementById('fruit-status').textContent = 'Favourite fruit saved! ⭐';
+    speak('Saved! Great job!');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('learningBookProfile');
+    if (saved) {
+      const data = JSON.parse(saved);
+      document.getElementById('child-name').value = data.name || '';
+      document.getElementById('child-age').value = data.age || '';
+      document.getElementById('mother-name').value = data.mother || '';
+      document.getElementById('father-name').value = data.father || '';
+      document.getElementById('city-name').value = data.city || '';
+      document.getElementById('fav-fruit').value = data.fruit || '';
+    }
+  });
+</script>
+</body>
+</html>
